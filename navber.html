@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Navbar with 3 Dot</title>
+</head>
+<body class="bg-gray-100">
+
+  <nav class="flex items-center justify-between bg-blue-600 p-4 text-white">
+    <!-- Left buttons -->
+    <div class="hidden md:flex space-x-4">
+      <button class="px-3 py-1 bg-blue-500 rounded">Home</button>
+      <button class="px-3 py-1 bg-blue-500 rounded">About</button>
+      <button class="px-3 py-1 bg-blue-500 rounded">Services</button>
+      <button class="px-3 py-1 bg-blue-500 rounded">Contact</button>
+      <button class="px-3 py-1 bg-blue-500 rounded">Blog</button>
+    </div>
+
+    <!-- 3 dot menu (mobile only) -->
+    <div class="md:hidden relative">
+      <button id="menuBtn" class="p-2 rounded hover:bg-blue-500">
+        &#8942; <!-- vertical three dots -->
+      </button>
+
+      <div id="dropdown" class="hidden absolute left-0 mt-2 w-40 bg-white text-black rounded shadow-lg">
+        <a href="#" class="block px-4 py-2 hover:bg-gray-200">Home</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-200">About</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-200">Services</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-200">Contact</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-200">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const dropdown = document.getElementById("dropdown");
+
+    menuBtn.addEventListener("click", () => {
+      dropdown.classList.toggle("hidden");
+    });
+  </script>
+
+</body>
+</html>
